@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:pink;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+  transition: background 0.5s ease;
+}
+
+/* Container */
+.container{
+  background:#ffe6f0;
+  padding:40px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,0.12);
+  width:320px;
+  position:relative;
+  z-index:2;
+}
+
+/* Text styles */
+.emoji{ font-size:60px; }
+
+.name{
+  font-family:'Great Vibes', cursive;
+  font-size:38px;
+  color:#ff4da6;
+  margin:10px 0;
+}
+
+.question{
+  font-size:18px;
+  margin-bottom:15px;
+}
+
+.message{
+  color:#d63384;
+  font-weight:bold;
+  height:22px;
+  margin-bottom:10px;
+}
+
+/* Buttons */
+button{
+  padding:10px 18px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  position:absolute;
+  transition:0.3s;
+}
+
+#yes{
+  left:40px;
+  background:#ff4da6;
+  color:white;
+}
+
+#no{
+  right:40px;
+  background:#ff4da6;
+  color:white;
+}
+
+/* Floating emojis */
+.floating{
+  position:fixed;
+  bottom:-40px;
+  font-size:24px;
+  animation: floatUp linear forwards;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  0%{ transform:translateY(0); opacity:1; }
+  75%{ opacity:0.3; }
+  100%{ transform:translateY(-110vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="emoji">💝️</div>
+
+  <div class="name">Hey, Ebi-Tari; happy birthday to u my darling</div>
+  <div class="question">Sayrah😊, can i and only i be the loveeee of ur life?💞</div>
+
+  <div class="message" id="msg"></div>
+
+  <button id="yes" onclick="location.href='Sayrah.html'">Yes💞</button>
+  <button id="no">No😊</button>
+</div>
+
+<script>
+/* Running NO button + messages */
+const noBtn = document.getElementById("no");
+const msg = document.getElementById("msg");
+
+const texts = [
+"That's not right 😭",
+"Wrong button baby 😤",
+"Try again my love ❤️",
+"ebi You can't escape destiny 😌",
+"Say yes already 😏",
+"I'll keep asking forever ebi💕",
+"ebi-baby take a chill pill and think again 😍"
+];
+
+let count = 0;
+
+function moveNo(){
+  const box = document.querySelector(".container");
+
+  const x = Math.random() * (box.clientWidth - noBtn.offsetWidth);
+  const y = Math.random() * (box.clientHeight - noBtn.offsetHeight);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  /* Change background color softly */
+  document.body.style.background =
+    `hsl(${Math.random()*360}, 100%, 95%)`;
+
+  /* Change NO button color to pink + purple mix */
+  noBtn.style.background =
+    "linear-gradient(45deg, #ff9ed1, #caa0ff)";
+
+  msg.textContent = texts[count % texts.length];
+  count++;
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+
+/* Floating romantic emojis */
+const emojis = ["💖","💕","💗","💘","💞","😊️","😘","🎊","✨","😜","😍"];
+
+function createEmoji(){
+  const e = document.createElement("div");
+  e.className = "floating";
+  e.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+
+  e.style.left = Math.random()*100 + "vw";
+  e.style.animationDuration = (4 + Math.random()*3) + "s";
+
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),7000);
+}
+
+setInterval(createEmoji, 400);
+</script>
+
+</body>
+</html>
